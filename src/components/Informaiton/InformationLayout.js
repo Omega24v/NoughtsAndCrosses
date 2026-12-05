@@ -1,17 +1,27 @@
-import { useSelector } from 'react-redux';
+import { Component } from 'react';
 import { selectDraw, selectPlayer, selectWinner } from '../../selectors';
-import styles from './InformationLayout.module.css';
+import { connect } from 'react-redux';
 
-export const InformationLayout = () => {
-	const haveWinner = useSelector(selectWinner);
-	const isDraw = useSelector(selectDraw);
-	const currentPlayer = useSelector(selectPlayer);
+export class InformationLayoutContainer extends Component {
+	render() {
+		return (
+			<div className="min-h-[30px] text-[1.2rem] text-[color:var(--muted-ink)] font-bold leading-[1.4]">
+				{this.props.isDraw && this.props.haveWinner === null ? 'Ничья' : ''}
+				{this.props.isDraw === false && this.props.haveWinner
+					? `Победа ${this.props.haveWinner}`
+					: ''}
+				{this.props.isDraw === false && !this.props.haveWinner
+					? `Ходит ${this.props.currentPlayer}`
+					: ''}
+			</div>
+		);
+	}
+}
 
-	return (
-		<div className={styles.status}>
-			{isDraw && haveWinner === null ? 'Ничья' : ''}
-			{isDraw === false && haveWinner ? `Победа ${haveWinner}` : ''}
-			{isDraw === false && !haveWinner ? `Ходит ${currentPlayer}` : ''}
-		</div>
-	);
-};
+const mapStateToProps = (state) => ({
+	haveWinner: selectWinner(state),
+	isDraw: selectDraw(state),
+	currentPlayer: selectPlayer(state),
+});
+
+export const InformationLayout = connect(mapStateToProps)(InformationLayoutContainer);

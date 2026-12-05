@@ -1,8 +1,11 @@
+import { Component } from 'react';
 import { FieldLayout } from './FieldLayout';
 import PropTypes from 'prop-types';
 
-export const FieldContainer = ({ handleCellClick }) => {
-	return <FieldLayout handleCellClick={handleCellClick} />;
+export class FieldContainer extends Component {
+	render() {
+		return <FieldLayout handleCellClick={this.props.handleCellClick} />;
+	}
 };
 
 FieldContainer.propTypes = {

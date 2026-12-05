@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
 	--ink: #243a35;
 	--muted-ink: #64746f;

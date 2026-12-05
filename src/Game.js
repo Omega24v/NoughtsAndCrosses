@@ -1,17 +1,18 @@
-import { useDispatch } from 'react-redux';
+import { connect } from 'react-redux';
+import { Component } from 'react';
 import { GameLayout } from './GameLayout';
 import { playerStep, restartGame } from './actions';
+export class GameContainer extends Component {
+	render() {
+		return (
+			<GameLayout handleCellClick={this.props.handleCellClick} handleRestart={this.props.handleRestart} />
+		);
+	}
+}
 
-export const Game = () => {
-	const dispatch = useDispatch();
+const mapDispatchToProps = (dispatch) => ({
+	handleCellClick: (cellIndex) => dispatch(playerStep(cellIndex)),
+	handleRestart: () => dispatch(restartGame()),
+});
 
-	const handleCellClick = (cellIndex) => {
-		dispatch(playerStep(cellIndex));
-	};
-
-	const handleRestart = () => {
-		dispatch(restartGame());
-	};
-
-	return <GameLayout handleCellClick={handleCellClick} handleRestart={handleRestart} />;
-};
+export const Game = connect(null, mapDispatchToProps)(GameContainer);
